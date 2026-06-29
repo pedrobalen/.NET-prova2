@@ -1,0 +1,33 @@
+@page "{codigo:int}"
+@model prova2.Pages.Equipamentos.DetalhesModel
+@{
+    ViewData["Title"] = "Detalhes do Equipamento";
+}
+
+<h1>Detalhes do Equipamento</h1>
+
+@if (Model.Equipamento == null)
+{
+    <div class="alert alert-warning">Equipamento não encontrado.</div>
+}
+else
+{
+    <dl class="row">
+        <dt class="col-sm-3">Código</dt>
+        <dd class="col-sm-9">@Model.Equipamento.Codigo</dd>
+
+        <dt class="col-sm-3">Nome</dt>
+        <dd class="col-sm-9">@Model.Equipamento.Nome</dd>
+
+        <dt class="col-sm-3">Patrimônio</dt>
+        <dd class="col-sm-9">********</dd>
+
+        <dt class="col-sm-3">E-mail</dt>
+        <dd class="col-sm-9">@Model.Equipamento.Email</dd>
+
+        <dt class="col-sm-3">Situação</dt>
+        <dd class="col-sm-9">@Model.Equipamento.Situacao</dd>
+    </dl>
+}
+
+<a asp-page="Index" class="btn btn-secondary">Voltar à Listagem</a>

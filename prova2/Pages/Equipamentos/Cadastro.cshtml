@@ -1,0 +1,55 @@
+@page
+@model prova2.Pages.Equipamentos.CadastroModel
+@{
+    ViewData["Title"] = "Cadastrar Equipamento";
+}
+
+<h1>Cadastrar Equipamento</h1>
+
+<form method="post" class="col-md-6">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Equipamento.Codigo" class="form-label">Código</label>
+        <input asp-for="Equipamento.Codigo" class="form-control" />
+        <span asp-validation-for="Equipamento.Codigo" class="text-danger"></span>
+        @if (Model.ErroCodigo != "")
+        {
+            <span class="text-danger">@Model.ErroCodigo</span>
+        }
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Equipamento.Nome" class="form-label">Nome/Descrição</label>
+        <input asp-for="Equipamento.Nome" class="form-control" />
+        <span asp-validation-for="Equipamento.Nome" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Equipamento.Patrimonio" class="form-label">Código de Patrimônio</label>
+        <input asp-for="Equipamento.Patrimonio" type="password" class="form-control" />
+        <span asp-validation-for="Equipamento.Patrimonio" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Equipamento.Email" class="form-label">E-mail do Responsável</label>
+        <input asp-for="Equipamento.Email" class="form-control" />
+        <span asp-validation-for="Equipamento.Email" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Equipamento.Situacao" class="form-label">Situação</label>
+        <select asp-for="Equipamento.Situacao" class="form-select"
+                asp-items="Html.GetEnumSelectList<prova2.Models.SituacaoEquipamento>()">
+            <option value="">-- Selecione --</option>
+        </select>
+        <span asp-validation-for="Equipamento.Situacao" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Cadastrar</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

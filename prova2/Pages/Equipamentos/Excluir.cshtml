@@ -1,0 +1,38 @@
+@page "{codigo:int}"
+@model prova2.Pages.Equipamentos.ExcluirModel
+@{
+    ViewData["Title"] = "Excluir Equipamento";
+}
+
+<h1>Excluir Equipamento</h1>
+
+@if (Model.Equipamento == null)
+{
+    <div class="alert alert-warning">Equipamento não encontrado.</div>
+}
+else
+{
+    <div class="alert alert-danger">
+        Tem certeza que deseja excluir o equipamento abaixo?
+    </div>
+
+    <dl class="row">
+        <dt class="col-sm-3">Código</dt>
+        <dd class="col-sm-9">@Model.Equipamento.Codigo</dd>
+
+        <dt class="col-sm-3">Nome</dt>
+        <dd class="col-sm-9">@Model.Equipamento.Nome</dd>
+
+        <dt class="col-sm-3">E-mail</dt>
+        <dd class="col-sm-9">@Model.Equipamento.Email</dd>
+
+        <dt class="col-sm-3">Situação</dt>
+        <dd class="col-sm-9">@Model.Equipamento.Situacao</dd>
+    </dl>
+
+    <form method="post">
+        <input type="hidden" asp-for="Equipamento.Codigo" />
+        <button type="submit" class="btn btn-danger">Confirmar Exclusão</button>
+        <a asp-page="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+}

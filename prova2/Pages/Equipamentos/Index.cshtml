@@ -1,0 +1,63 @@
+@page
+@model prova2.Pages.Equipamentos.IndexModel
+@{
+    ViewData["Title"] = "Equipamentos";
+}
+
+<h1>Equipamentos Cadastrados</h1>
+
+@if (TempData["Mensagem"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensagem"]</div>
+}
+
+<form method="get" class="row mb-3">
+    <div class="col-md-4">
+        <input type="text" name="busca" value="@Model.Busca" class="form-control" placeholder="Buscar por nome..." />
+    </div>
+    <div class="col-md-3">
+        <select name="filtroSituacao" class="form-select">
+            <option value="">Todas as situações</option>
+            <option value="Disponivel" selected="@(Model.FiltroSituacao == "Disponivel")">Disponivel</option>
+            <option value="EmUso" selected="@(Model.FiltroSituacao == "EmUso")">EmUso</option>
+            <option value="Manutencao" selected="@(Model.FiltroSituacao == "Manutencao")">Manutencao</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+    </div>
+</form>
+
+@if (Model.Equipamentos.Count == 0)
+{
+    <div class="alert alert-info">Não há equipamentos cadastrados.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Situação</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var eq in Model.Equipamentos)
+            {
+                <tr>
+                    <td>@eq.Codigo</td>
+                    <td>@eq.Nome</td>
+                    <td>@eq.Email</td>
+                    <td>@eq.Situacao</td>
+                    <td>
+                        <a asp-page="Detalhes" asp-route-codigo="@eq.Codigo" class="btn btn-sm btn-info">Detalhes</a>
+                        <a asp-page="Excluir" asp-route-codigo="@eq.Codigo" class="btn btn-sm btn-danger">Excluir</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

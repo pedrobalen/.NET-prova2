@@ -1,0 +1,12 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="text-center">
+    <h1>Sistema de Controle de Equipamentos de Informática</h1>
+    <p>Laboratório de Informática - UFN</p>
+    <a asp-page="/Equipamentos/Index" class="btn btn-primary">Ver Equipamentos</a>
+    <a asp-page="/Equipamentos/Cadastro" class="btn btn-success">Cadastrar Equipamento</a>
+</div>
